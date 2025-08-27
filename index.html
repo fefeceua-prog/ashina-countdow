@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contagem Regressiva</title>
+  <style>
+    :root{
+      --overlay: rgba(0,0,0,0.55);
+      --accent: #ffd36b;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    
+ 
+
+    body{
+      background: url("https://i.imgur.com/kGLshgU.jpeg") no-repeat center center/cover;
+      background-attachment: fixed;
+      color: #fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Escurecer fundo para garantir legibilidade */
+    .bg-overlay{
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 0;
+    }
+
+    .card{
+      position: relative;
+      z-index: 2;
+      width:100%;
+      max-width:920px;
+      padding:28px;
+      border-radius:16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      align-items:center;
+    }
+
+    .header{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      text-align:center;
+    }
+    .title{
+      font-size: clamp(26px, 5vw, 48px);
+      font-weight:700;
+      letter-spacing: 0.6px;
+    }
+    .subtitle{
+      font-size: clamp(12px, 2.2vw, 16px);
+      color: #e6e6e6;
+      opacity:0.9;
+    }
+
+    .meta{
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .meta .pill{
+      background: var(--glass);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:14px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #countdown{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      font-weight:700;
+      font-size: clamp(20px, 4.5vw, 36px);
+    }
+
+    .time-seg{
+      background: rgba(0,0,0,0.45);
+      padding:12px 18px;
+      border-radius:10px;
+      min-width:86px;
+      text-align:center;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .time-seg .num{ display:block; font-size:1.15em; }
+    .time-seg .lbl{ display:block; font-size:0.72em; opacity:0.85; margin-top:6px; }
+
+    .cta-row{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:10px;
+      border: none;
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+      background: white-gradient(90deg,##5e0f0f,##5e0f0f);
+      color:#ac2f2d;
+      box-shadow: 0 8px 24px rgba(255,120,120,0.12);
+    }
+    .btn-outline{
+      background: ;
+      border: 1px solid rgba(255,255,255,0.12);
+      color:#fff;
+      font-weight:600;
+      padding:10px 14px;
+      border-radius:10px;
+    }
+
+    .note{
+      text-align:center;
+      font-size:0.9rem;
+      color:rgba(255,255,255,0.85);
+      margin-top:4px;
+    }
+
+    /* Após lançamento */
+    .post-launch{
+      text-align:center;
+      padding:22px;
+      border-radius:12px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      font-size: clamp(18px, 3.2vw, 28px);
+      font-weight:800;
+    }
+
+    @media (min-width:760px){
+      .card{ padding:36px; }
+      #countdown{ gap:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-labelledby="pageTitle">
+    <header class="header">
+      <div id="pageTitle" class="title">DEMONFALL</div>
+      <div class="subtitle">Lançamento do RPG</div>
+
+      <div class="meta" aria-hidden="false">
+        <div class="pill"><strong>12/09/2025</strong></div>
+        <div class="pill"><strong>15:00</strong></div>
+      </div>
+    </header>
+
+    <!-- Contador -->
+    <section id="countArea" aria-live="polite">
+      <div id="countdown" role="timer" aria-atomic="true">
+        <div class="time-seg"><span class="num" id="days">--</span><span class="lbl">dias</span></div>
+        <div class="time-seg"><span class="num" id="hours">--</span><span class="lbl">horas</span></div>
+        <div class="time-seg"><span class="num" id="minutes">--</span><span class="lbl">min</span></div>
+        <div class="time-seg"><span class="num" id="seconds">--</span><span class="lbl">seg</span></div>
+      </div>
+
+      <div class="cta-row" style="margin-top:14px;">
+        <a class="btn" href="http://aminoapps.com/c/AshinaNoMichi" target="_blank" rel="noopener noreferrer">
+          EM BREVE
+        </a>
+        
+      </div>
+
+      <p class="note" style="margin-top:10px;">.⛩️.</p>
+    </section>
+
+    
+     
+    <section id="postLaunch" class="post-launch" style="display:none; margin-top:12px;">
+      Welcome ashina
+      <div style="margin-top:10px;">
+        <a class="btn" href="http://aminoapps.com/c/AshinaNoMichi" target="_blank" rel="noopener noreferrer">EM BREVE</a>
+      </div>
+    </section>
+
+    <footer id="info" style="margin-top:14px; text-align:center; color:rgba(255,255,255,0.85); font-size:0.95rem;">
+      <strong> 𝃢⠀⠀⠀⠀⠀𝃢⠀⠀⠀⠀⠀𝃢⠀⠀⠀⠀⠀ 𝃢</strong>
+      <p style="margin:8px 0 0 0;">@ Fefe
+     
+    </footer>
+  </main>
+
+  <script>
+    // ======= CONFIGURAÇÃO =======
+    // Data e hora do lançamento: 12 de setembro de 2025 às 15:00 (Horário America/Sao_Paulo, UTC-03:00)
+    // Observação: offset -03:00 para garantir que a contagem respeite o horário de São Paulo.
+    const launchIso = "2025-09-12T15:00:00-03:00"; // ISO com fuso -03:00
+    const launchDate = new Date(launchIso).getTime();
+
+    // IDs dos elementos
+    const elDays = document.getElementById("days");
+    const elHours = document.getElementById("hours");
+    const elMinutes = document.getElementById("minutes");
+    const elSeconds = document.getElementById("seconds");
+    const countArea = document.getElementById("countArea");
+    const postLaunch = document.getElementById("postLaunch");
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function update() {
+      const now = Date.now();
+      const diff = launchDate - now;
+
+      if (diff <= 0) {
+        // Lançado: troca conteúdo
+        elDays.textContent = "00";
+        elHours.textContent = "00";
+        elMinutes.textContent = "00";
+        elSeconds.textContent = "00";
+
+        // Esconde contador e mostra post-launch
+        countArea.style.display = "none";
+        postLaunch.style.display = "block";
+
+        // Atualiza título da página (opcional)
+        document.title = "Welcome ashina";
+        return clearInterval(timer);
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      elDays.textContent = pad(days);
+      elHours.textContent = pad(hours);
+      elMinutes.textContent = pad(minutes);
+      elSeconds.textContent = pad(seconds);
+    }
+
+    // Inicializa
+    update();
+    const timer = setInterval(update, 1000);
+
+   
+  </script>
+</body>
+</html>
